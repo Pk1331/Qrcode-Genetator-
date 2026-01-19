@@ -1,8 +1,67 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# QR Code Generator - Frontend
+
+Next.js frontend for the QR Code Generator application. Built with React, Tailwind CSS, and integrated with FastAPI backend.
+
+## Features
+
+- 🎨 Modern, responsive UI with dark mode support
+- ⚡ Real-time QR code generation
+- 📱 Mobile-friendly design
+- 🎯 Customizable QR code options (size, error correction)
+- 💾 Download QR codes as PNG images
+- ✨ Smooth animations and loading states
+- 🔔 Success and error notifications
+
+## Project Structure
+
+```
+frontend/
+├── app/
+│   ├── layout.js          # Root layout
+│   ├── page.js            # Home page
+│   └── globals.css        # Global styles
+├── Components/
+│   ├── QRCode/
+│   │   ├── QRCodeGenerator.js  # Main container
+│   │   ├── QRCodeInput.js      # Input form
+│   │   └── QRCodeDisplay.js    # Display & download
+│   └── UI/
+│       ├── Button.js      # Reusable button
+│       └── Input.js       # Reusable input
+├── config/
+│   └── api.js             # API configuration
+├── utils/
+│   └── api.js             # API utility functions
+└── package.json
+```
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 18+ and npm/yarn/pnpm
+- Backend API running on http://localhost:8000
+
+### Installation
+
+1. Install dependencies:
+
+```bash
+npm install
+# or
+yarn install
+# or
+pnpm install
+```
+
+2. (Optional) Configure API URL:
+   Create a `.env.local` file:
+
+```env
+NEXT_PUBLIC_API_URL=http://localhost:8000
+```
+
+3. Run the development server:
 
 ```bash
 npm run dev
@@ -10,27 +69,68 @@ npm run dev
 yarn dev
 # or
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+4. Open [http://localhost:3000](http://localhost:3000) in your browser
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Usage
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Enter text, URL, or any data in the input field
+2. Adjust size (100px - 1000px) using the slider
+3. Select error correction level (L, M, Q, H)
+4. Click "Generate QR Code"
+5. Download the generated QR code as PNG
+
+## Configuration
+
+### API Configuration
+
+Edit `config/api.js` or set environment variable:
+
+```env
+NEXT_PUBLIC_API_URL=http://localhost:8000
+```
+
+## Build for Production
+
+```bash
+npm run build
+npm start
+```
+
+## Technologies
+
+- **Next.js 16** - React framework
+- **React 19** - UI library
+- **Tailwind CSS 4** - Styling
+- **Geist Font** - Typography
+
+## Features in Detail
+
+### QR Code Options
+
+- **Size**: 100px to 1000px (adjustable via slider)
+- **Error Correction**:
+  - L (Low) - ~7% error correction
+  - M (Medium) - ~15% error correction (default)
+  - Q (Quartile) - ~25% error correction
+  - H (High) - ~30% error correction
+
+### User Experience
+
+- Real-time validation
+- Loading states with spinners
+- Success/error notifications
+- Hover effects on QR code for quick download
+- Responsive design for all screen sizes
+- Dark mode support
+
+## API Integration
+
+The frontend communicates with the FastAPI backend at `/api/generate-qr` endpoint. See `utils/api.js` for API utility functions.
 
 ## Learn More
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [Next.js Documentation](https://nextjs.org/docs)
+- [Tailwind CSS](https://tailwindcss.com/docs)
+- [React Documentation](https://react.dev)
